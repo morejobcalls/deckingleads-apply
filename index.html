@@ -1084,7 +1084,9 @@
         // Segment copy (2026-07-27): non-ICP = Reserve Your Territory + $25 · ICP = One last step + offer.
         // 2026-11-22 May-restore root: both segments keep the July root copy (Last Step — Pick A Time / Get 100+ Sales
         // Appointments In 100 Days). Retired: the '20+ Deck Jobs … or You Get Paid $2,000' line (remedy must attach to the
-        // 100 appointments, Offer Doc v2.3) and the non-ICP '$25 reservation' copy (test ended 2026-08-05).
+        // 100 appointments, Offer Doc v2.3). Non-ICP DOES still pay a $25 deposit in-widget (calendar lNcy… isLivePaymentMode,
+        // price 6a67a3f3…, $25), so non-ICP keeps the /b/ refund note under the same headline: no surprise charge.
+        if(!isIcp){ var subN=document.getElementById('post-submit-sub'); if(subN){ subN.innerHTML='Get 100+ Sales Appointments In 100 Days<br><span style="font-size:.85em;opacity:.75;">A $25 reservation holds your time. It\'s fully refundable on request, and refunded automatically if we\'re not a fit.</span>'; } }
         // CALENDLY TEST (kill switch): non-ICP books on Calendly instead of the GHL yellow calendar.
         const NON_ICP_USE_CALENDLY_L = false; // 2026-07-28: back to GHL yellow calendar
         if (!isIcp && NON_ICP_USE_CALENDLY_L) {
@@ -1251,6 +1253,9 @@
           last_name_sha256,
           zip_sha256,
           fbp,
+          // fbc: Meta click id cookie, or built from fbclid per Meta's spec (fb.1.<ms>.<fbclid>) when the pixel hasn't set it yet.
+          fbc: ((document.cookie.match(/(?:^|;\s*)_fbc=([^;]+)/) || [])[1]) || (attribution.fbclid ? 'fb.1.' + Date.now() + '.' + attribution.fbclid : ''),
+          in_app_browser: /Instagram/i.test(navigator.userAgent) ? 'instagram' : (/FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? 'facebook' : ''),
           // Capture client metadata for Meta CAPI user_data.client_user_agent.
           client_user_agent: navigator.userAgent || '',
           timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
