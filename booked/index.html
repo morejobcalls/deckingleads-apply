@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D0D">
+<title>Confirm Your Strategy Session · More Job Calls</title>
+<meta name="description" content="Your More Job Calls strategy session is on hold. Text YES to confirm it.">
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Perf (2026-10-13): Inter self-hosted (same file as root and /25/) - no third-party font CSS in the render path. -->
+<link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+<style>@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:104.6%;}@font-face{font-family:'Inter Fallback Android';src:local('Roboto');size-adjust:113.5%;}</style>
+<style>
+  /* ── Confirmation pages, light mirror of the reference design (2026-10-09) ─────────── */
+  *{box-sizing:border-box;}
+  body{margin:0;background:#F8F7F3;color:#1A1917;
+    font-family:'Inter','Inter Fallback','Inter Fallback Android',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:680px;margin:0 auto;}
+  .wrap-wide{max-width:920px;margin:0 auto;}
+  .ey{font-size:.6875rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#C7963F;}
+  .ey-row{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:.875rem;}
+  .ey-dot{width:6px;height:6px;border-radius:50%;background:#C7963F;display:block;flex-shrink:0;}
+  .h2{font-size:clamp(1.6rem,4.4vw,2.4rem);font-weight:800;color:#1A1917;line-height:1.1;
+    letter-spacing:-.02em;margin:0 0 .75rem;text-wrap:balance;}
+  .h2 span{color:#C7963F;}
+  .lede{font-size:.9375rem;color:#7A7870;line-height:1.75;max-width:460px;margin:0 auto;font-weight:500;}
+  .sec{padding:4.5rem 1.25rem;}
+  .sec-paper{background:#F8F7F3;border-top:1px solid #E2DFDA;}
+  .sec-white{background:#fff;border-top:1px solid #E2DFDA;}
+  .sec-head{text-align:center;margin-bottom:2.75rem;}
+
+  /* scroll reveal (class name kept - the surviving observer script looks for .rv) */
+  .rv{opacity:0;transform:translateY(18px);
+    transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);}
+  .rv.in{opacity:1;transform:none;}
+  .rv.d1{transition-delay:.1s;} .rv.d2{transition-delay:.2s;} .rv.d3{transition-delay:.3s;}
+  /* Never let the reveal hide a booked confirmation: no JS, no animation, no page. */
+  @media (prefers-reduced-motion: reduce){ .rv{opacity:1;transform:none;transition:none;} }
+
+  /* nav */
+  .nav{background:#fff;padding:1.25rem 1.25rem 0;text-align:center;}
+  .nav b{font-weight:900;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#1A1917;}
+  .nav b i{color:#C7963F;font-style:normal;}
+
+  /* hero */
+  .hero{background:#fff;padding:4rem 1.25rem 4.5rem;}
+  .hero-in{max-width:560px;margin:0 auto;text-align:center;}
+  .ring{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.75rem;}
+  .ring::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:2px solid #00B67A;
+    animation:ringPulse 2s ease-out infinite;}
+  @keyframes ringPulse{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+  .ring-in{width:68px;height:68px;border-radius:50%;background:#E8F5EE;border:2px solid #00B67A;
+    display:flex;align-items:center;justify-content:center;}
+  .bk-h1{font-size:clamp(1.75rem,5.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;
+    line-height:1.15;color:#1A1917;margin:0 0 .6rem;text-wrap:balance;}
+  .bk-sub{font-size:.9375rem;color:#7A7870;line-height:1.78;margin:0 auto;max-width:430px;font-weight:500;}
+
+  .cal-block{background:rgba(199,150,63,.08);border:1px solid rgba(199,150,63,.25);border-radius:14px;
+    padding:1rem 1.25rem 1.25rem;margin:2rem auto 0;max-width:480px;text-align:center;}
+  .cal-ey{font-size:.72rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:#C7963F;margin:0 0 .4rem;}
+  .bk-when{font-size:1.1rem;font-weight:800;color:#1A1917;letter-spacing:-.015em;margin:0 0 .75rem;line-height:1.25;}
+  .cal-confirm{background:#fff;border:1px solid rgba(199,150,63,.35);border-radius:12px;padding:1rem 1rem .95rem;margin:.9rem 0;}
+  .cal-confirm-t{font-size:1rem;font-weight:800;color:#1A1917;letter-spacing:-.01em;margin:0 0 .25rem;}
+  .cal-confirm-s{font-size:.8rem;color:#4A4840;margin:0 0 .75rem;line-height:1.45;}
+  .cal-confirm-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;
+    font-size:1rem;border-radius:11px;padding:.9rem 1.5rem;text-decoration:none;
+    background:linear-gradient(to bottom,#C7963F,#AB8032);color:#fff;line-height:1;white-space:nowrap;
+    width:100%;max-width:320px;box-shadow:0 6px 18px rgba(199,150,63,.26);}
+  .cal-confirm-btn:hover{filter:brightness(1.05);}
+  .bk-invite{font-size:.9rem;font-weight:600;color:#1A1917;margin:0 0 .6rem;line-height:1.5;}
+  .bk-invite b{font-weight:800;}
+  .cal-manual{margin:.5rem 0 0;font-size:.78rem;color:#7A7870;}
+  .cal-manual-tog{background:none;border:none;padding:0;font:inherit;color:#B08F35;font-weight:700;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+  .cal-btns{display:none;gap:.25rem .5rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:.45rem;}
+  .cal-btns.open{display:flex;}
+  .cal-btn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.78rem;
+    background:transparent;color:#B08F35;border:none;padding:.15rem .1rem;text-decoration:underline;
+    text-underline-offset:3px;cursor:pointer;font-family:inherit;}
+  .cal-or{font-size:.72rem;font-weight:600;color:#7A7870;}
+  .bk-change{font-size:.8125rem;color:#7A7870;margin:.7rem 0 0;}
+  .bk-link{color:#C7963F;text-decoration:underline;background:none;border:0;padding:0;
+    font-family:inherit;font-size:inherit;font-weight:700;cursor:pointer;}
+  .bk-link:hover{color:#A8762B;}
+  .bk-sep{color:rgba(26,25,23,.25);margin:0 .45rem;}
+  .bk-note{font-size:.8125rem;margin:.9rem 0 0;line-height:1.6;display:none;}
+  .bk-note.err{color:#C0392B;display:block;} .bk-note.ok{color:#1E8E5A;display:block;}
+
+  /* reschedule picker */
+  .bk-resched{display:none;margin:1.1rem 0 0;border-top:1px solid rgba(199,150,63,.25);padding-top:1.1rem;}
+  .bk-resched.open{display:block;}
+  .bk-rs-h{font-size:.6875rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#7A7870;margin:0 0 .7rem;}
+  .bk-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none;}
+  .bk-days::-webkit-scrollbar{display:none;}
+  .bk-day{flex:1 0 auto;min-width:92px;padding:9px 10px;background:#fff;border:1px solid #E2DFDA;
+    border-radius:10px;cursor:pointer;font-family:inherit;text-align:center;line-height:1.35;}
+  .bk-day b,.bk-day span,.bk-day i{display:block;font-style:normal;}
+  .bk-day b,.bk-day i{font-size:12px;font-weight:500;color:#7A7870;}
+  .bk-day span{font-size:15px;font-weight:800;color:#1A1917;}
+  .bk-day[aria-selected="true"]{border-color:#C7963F;background:#FDF4E6;}
+  .bk-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .bk-slot{padding:12px 6px;background:#fff;border:1px solid #E2DFDA;border-radius:10px;
+    font-family:inherit;font-size:14px;font-weight:700;color:#1A1917;cursor:pointer;}
+  .bk-slot .bk-c{display:none;}
+  .bk-slot:hover,.bk-slot:focus-visible{background:linear-gradient(to bottom,#C19A3C,#A8862F);
+    border-color:transparent;color:#fff;outline:none;}
+  .bk-slot:hover .bk-t,.bk-slot:focus-visible .bk-t{display:none;}
+  .bk-slot:hover .bk-c,.bk-slot:focus-visible .bk-c{display:inline;}
+  .bk-slots.busy .bk-slot{opacity:.4;pointer-events:none;}
+  .bk-slot.busy{opacity:1;background:#C6A96B;border-color:transparent;color:#fff;}
+  .bk-slot.busy .bk-c{display:none;}
+
+  /* video */
+  .video-wrap{position:relative;width:100%;padding-top:56.25%;border-radius:16px;overflow:hidden;
+    background:#000;box-shadow:0 18px 50px rgba(0,0,0,.14);}
+  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .vid-poster{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer;}
+  .vid-poster img{width:100%;height:100%;object-fit:cover;display:block;}
+  .vid-play i{transform:scale(1.5);}
+
+  /* roadmap */
+  .roadmap{position:relative;padding-left:2.25rem;}
+  .roadmap::before{content:'';position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(to bottom,rgba(199,150,63,.5),rgba(199,150,63,.08));}
+  .rm-step{position:relative;margin-bottom:.85rem;}
+  .rm-dot{position:absolute;left:-2.25rem;top:1.15rem;width:24px;height:24px;border-radius:50%;
+    background:#fff;border:2px solid #C7963F;display:flex;align-items:center;justify-content:center;}
+  .rm-dot span{font-size:11px;font-weight:800;color:#C7963F;line-height:1;}
+  .rm-card{background:#fff;border:1px solid #E2DFDA;border-radius:14px;padding:1.15rem 1.35rem;}
+  .rm-title{font-size:1rem;font-weight:800;color:#1A1917;margin:0 0 .3rem;letter-spacing:-.01em;}
+  .rm-desc{font-size:.875rem;color:#7A7870;line-height:1.7;margin:0;}
+
+  /* prep */
+  .prep-card{background:#F8F7F3;border:1px solid #E2DFDA;border-radius:16px;padding:1.75rem 2rem;}
+  .prep-list{list-style:none;margin:0;padding:0;}
+  .prep-list>li{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:1.1rem;
+    font-size:.9375rem;color:#1A1917;line-height:1.7;}
+  .prep-list>li:last-child{margin-bottom:0;}
+  .prep-ic{flex-shrink:0;width:18px;height:18px;border-radius:50%;background:#E8F5EE;
+    display:flex;align-items:center;justify-content:center;margin-top:.2rem;}
+  .num-list{margin:.6rem 0 0;padding-left:1.1rem;}
+  .num-list li{font-size:.875rem;color:#7A7870;line-height:1.75;margin-bottom:.2rem;}
+
+  /* proof */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:0 auto 2.75rem;max-width:720px;}
+  .stat{background:#fff;border:1px solid #E2DFDA;border-radius:12px;padding:1rem .75rem;text-align:center;}
+  .stat b{display:block;font-size:1.25rem;font-weight:900;color:#1A1917;letter-spacing:-.02em;line-height:1.1;}
+  .stat span{display:block;font-size:.72rem;color:#7A7870;margin-top:.3rem;line-height:1.4;}
+  .stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:1rem;}
+  .story{background:#fff;border:1px solid #E2DFDA;border-radius:14px;overflow:hidden;
+    text-align:left;padding:0;cursor:pointer;font-family:inherit;transition:border-color .15s,box-shadow .15s;}
+  .story:hover{border-color:#C7963F;box-shadow:0 10px 30px rgba(0,0,0,.08);}
+  .story-thumb{display:block;position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;}
+  .story-thumb img{width:100%;height:100%;object-fit:cover;}
+  .story-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+  .story-play i{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);
+    display:flex;align-items:center;justify-content:center;font-style:normal;}
+  .story-play i::after{content:'';border-left:13px solid #1A1917;border-top:8px solid transparent;
+    border-bottom:8px solid transparent;margin-left:3px;}
+  .story-cap{display:block;position:absolute;left:0;right:0;bottom:0;padding:.55rem .7rem;
+    background:linear-gradient(to top,rgba(0,0,0,.82),transparent);color:#fff;
+    font-size:.78rem;font-weight:800;line-height:1.3;}
+  .story-meta{display:block;padding:.8rem .95rem 1rem;}
+  .story-name{display:block;font-size:.9rem;font-weight:800;color:#1A1917;}
+  .story-chan{display:block;font-size:.75rem;color:#7A7870;margin-top:.15rem;line-height:1.45;}
+
+  /* footer */
+  .ft{background:#121110;padding:2.5rem 1.25rem;}
+  .ft-row{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;
+    justify-content:space-between;gap:1rem;}
+  .ft b{font-weight:900;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#F5F2EC;}
+  .ft b i{color:#C7963F;font-style:normal;}
+  .ft p{font-size:.8125rem;color:rgba(245,242,236,.3);margin:0;}
+  .ft small{display:block;max-width:860px;margin:1rem auto 0;font-size:.6875rem;
+    color:rgba(245,242,236,.22);line-height:1.6;}
+
+  /* not-confirmed state (2026-10-09): amber ring + loud text-YES card */
+  .ring.warn::before{border-color:#C7963F;}
+  .ring.warn .ring-in{background:#FDF4E6;border-color:#C7963F;}
+  .cal-confirm.hot{background:#FFF8EC;border:2px solid #C7963F;box-shadow:0 8px 24px rgba(199,150,63,.18);}
+  .cal-confirm-t b{color:#B5462F;}
+  .cal-confirm-num{display:block;font-size:1.35rem;font-weight:900;color:#1A1917;letter-spacing:-.01em;
+    margin:.1rem 0 .7rem;text-decoration:none;}
+
+  /* 25-in-25 timeline (2026-10-09) */
+  .day-tag{display:block;font-size:.6875rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+    color:#C7963F;margin:0 0 .25rem;}
+  .rm-dot.day{width:30px;height:30px;left:-2.6rem;top:1rem;}
+  .rm-dot.day span{font-size:10.5px;}
+  .roadmap.days{padding-left:2.6rem;}
+  .roadmap.days::before{left:14px;}
+  .rm-step.goal .rm-card{background:#FDF4E6;border:2px solid #C7963F;}
+  .rm-step.goal .rm-dot{background:#C7963F;}
+  .rm-step.goal .rm-dot span{color:#fff;}
+  .rm-step.goal .rm-title{font-size:1.15rem;}
+  .gtee{margin-top:1.5rem;background:#1A1917;color:#F5F2EC;border-radius:16px;padding:1.5rem 1.6rem;}
+  .gtee-ey{font-size:.6875rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#C7963F;margin:0 0 .35rem;}
+  .gtee-h{font-size:1.2rem;font-weight:800;margin:0 0 .8rem;letter-spacing:-.01em;}
+  .gtee ol{margin:0;padding-left:1.15rem;}
+  .gtee li{font-size:.9rem;line-height:1.65;margin-bottom:.4rem;color:rgba(245,242,236,.88);}
+  .gtee li b{color:#fff;}
+  .gtee small{display:block;margin-top:.8rem;font-size:.72rem;line-height:1.55;color:rgba(245,242,236,.5);}
+  .gtee small a{color:#C7963F;}
+
+  @media(max-width:640px){
+    .sec{padding:3.25rem 1.1rem;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .prep-card{padding:1.4rem 1.25rem;}
+    .roadmap{padding-left:1.9rem;} .rm-dot{left:-1.9rem;}
+    .roadmap.days{padding-left:2.4rem;} .rm-dot.day{left:-2.4rem;}
+    .bk-slots{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+
+<!-- Iframe break-out — when a booking widget redirects this page inside its iframe,
+     escape to the top window so the user sees a full-page confirmation. -->
+<script>
+  try {
+    if (window.top !== window.self) {
+      window.top.location.href = window.location.href;
+    }
+  } catch (e) { /* cross-origin top blocked — fall back to in-iframe load */ }
+  window.__TOP_LEVEL__ = (function () { try { return window.top === window.self; } catch (e) { return true; } })();
+</script>
+
+<!-- Meta Pixel — fire BookedCall conversion event for booked-call optimization.
+     2026-09-30: ONLY for people who clicked one of our Meta ads in the last 7 days (apply page sets dl_meta_ad;
+     journey.js keeps the mjc_mad cookie). Everyone else gets no pixel here at all: the "Booked Call" custom
+     conversion counts PageViews of this URL, so even a PageView would report an organic booking to Meta. -->
+<script>
+  window.__META_AD__ = (function () {
+    try { var s = sessionStorage.getItem('dl_meta_ad'); if (s === '1') return true; } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\s*)mjc_mad=([^;]*)/), t = m ? parseInt(decodeURIComponent(m[1]).split('|')[0], 10) : 0;
+    return !!t && Date.now() - t <= 7 * 24 * 3600 * 1000;
+  })();
+  if (window.__TOP_LEVEL__ && window.__META_AD__) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '839107878270720');
+    fbq('track', 'PageView');
+    fbq('trackCustom', 'BookedCall');
+  }
+</script>
+
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+  if (window.__TOP_LEVEL__) {
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        // Perf (2026-10-13): tag after first paint + idle, same as root - no third-party script before first paint.
+        function go(){t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}
+        function idle(){('requestIdleCallback' in c)?c.requestIdleCallback(go,{timeout:2500}):setTimeout(go,500);}
+        function afterPaint(){var done=false;function fire(){if(done)return;done=true;idle();}
+          try{var po=new PerformanceObserver(function(){try{po.disconnect();}catch(e){}fire();});po.observe({type:'paint',buffered:true});}catch(e){fire();return;}
+          setTimeout(fire,1500);}
+        if(l.readyState==='complete') afterPaint(); else c.addEventListener('load',afterPaint);
+    })(window, document, "clarity", "script", "wpznuz610a");
+  }
+</script>
+
+<script src="/journey.js" defer></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="top">
+  <b>More<i>JobCalls</i></b>
+</nav>
+
+<!-- ════ HERO ════ -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="rv" style="display:flex;justify-content:center;">
+      <div class="ring warn"><div class="ring-in"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M15 7v10" stroke="#C7963F" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="22.5" r="1.9" fill="#C7963F"/></svg></div></div>
+    </div>
+
+    <div class="rv d1">
+      <h1 class="bk-h1" id="bk-h1">Your Session Isn&rsquo;t Confirmed Yet.</h1>
+      <p class="bk-sub" id="bk-sub">We&rsquo;re holding your time. Text us YES to confirm it.</p>
+    </div>
+
+    <div class="rv d2 cal-block">
+      <p class="cal-ey">We&rsquo;re holding this time for you</p>
+      <p class="bk-when" id="bk-when">Check your confirmation text &amp; email</p>
+
+      <div class="cal-confirm hot">
+        <p class="cal-confirm-t">Your call is <b>not confirmed</b> until you text us.</p>
+        <p class="cal-confirm-s">Text this number and reply <b>YES</b> to confirm your call time.</p>
+        <a class="cal-confirm-num" href="sms:+15012632597?&amp;body=YES">(501) 263-2597</a>
+        <a id="confirm-sms" class="cal-confirm-btn"
+           href="sms:+15012632597?&amp;body=YES">Text YES to Confirm</a>
+        <p id="sms-preview-text" style="display:none;"></p>
+      </div>
+
+      <p class="bk-invite" id="bk-invite">&#10003; A calendar invite is on its way &mdash; check your calendar.</p>
+
+      <div id="add-cal" style="display:none;">
+        <p id="add-cal-when" style="display:none;"></p>
+        <p class="cal-manual">Not showing?
+          <button type="button" class="cal-manual-tog" id="cal-manual-tog"
+                  aria-expanded="false" aria-controls="cal-btns">Add it to your calendar manually</button>
+        </p>
+        <div class="cal-btns" id="cal-btns">
+          <a id="add-cal-google" class="cal-btn" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Add to Google Calendar</a>
+          <span class="cal-or">or</span>
+          <a id="add-cal-ics" class="cal-btn" download="more-job-calls-strategy-session.ics"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Add to Apple / Outlook</a>
+        </div>
+      </div>
+
+      <p class="bk-change">Need to change it?
+        <button type="button" class="bk-link" id="bk-resched-btn">Reschedule</button>
+        <span class="bk-sep">|</span>
+        <button type="button" class="bk-link" id="bk-cancel-btn">Cancel</button>
+      </p>
+      <p class="bk-note" id="bk-note"></p>
+
+      <div class="bk-resched" id="bk-resched">
+        <p class="bk-rs-h">Pick a new time</p>
+        <div class="bk-days" id="bk-days"></div>
+        <div class="bk-slots" id="bk-slots"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PRE-CALL VIDEO ════ -->
+<section class="sec sec-paper" id="precall">
+  <div class="wrap-wide">
+    <div class="rv sec-head">
+      <div class="ey-row"><span class="ey-dot"></span><span class="ey">Watch Now</span></div>
+      <h2 class="h2">Watch This <span>Right Now</span></h2>
+      <p class="lede">15 contractors on recorded calls. No actors, no scripts.
+        Use the chapters to jump to whatever you&rsquo;re still wondering about.</p>
+    </div>
+    <div class="rv d1 video-wrap">
+      <!-- Perf (2026-10-13): poster first, real player on tap (the iframe cost ~1 MB at load). -->
+      <button type="button" class="vid-poster" data-vid="T9rqN3_zWAM" data-title="Watch this right now" aria-label="Play: Watch this right now">
+        <img src="/yt-thumbs/T9rqN3_zWAM.webp" alt="" width="960" height="540" decoding="async">
+        <span class="story-play vid-play"><i></i></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ORGANIC (morejobcalls.com) 2026-12-17: what the session is + the canonical triple guarantee. Paid /confirmation/ keeps 25-in-25. ════ -->
+<section class="sec sec-white" id="the-system">
+  <div class="wrap">
+    <div class="rv sec-head">
+      <div class="ey-row"><span class="ey-dot"></span><span class="ey">Your 45 Minutes</span></div>
+      <h2 class="h2">What Happens <span>on Your Session</span></h2>
+      <p class="lede">You leave with the plan either way.</p>
+    </div>
+    <div class="rv d1 roadmap days">
+      <div class="rm-step">
+        <div class="rm-dot day"><span>1</span></div>
+        <div class="rm-card">
+          <p class="rm-title">We look at your market</p>
+          <p class="rm-desc">Your trade, your service area, and which jobs are actually worth your crew&rsquo;s time.</p>
+        </div>
+      </div>
+      <div class="rm-step">
+        <div class="rm-dot day"><span>2</span></div>
+        <div class="rm-card">
+          <p class="rm-title">We run your numbers</p>
+          <p class="rm-desc">What 100 exclusive appointments turn into at your close rate and your average job value.</p>
+        </div>
+      </div>
+      <div class="rm-step goal">
+        <div class="rm-dot day"><span>3</span></div>
+        <div class="rm-card">
+          <p class="rm-title">You leave with the plan</p>
+          <p class="rm-desc">Exactly what we&rsquo;d run in your market and what it takes. If it&rsquo;s not a fit, we&rsquo;ll tell you straight.</p>
+        </div>
+      </div>
+    </div>
+    <div class="rv d2 gtee">
+      <p class="gtee-ey">The Guarantee</p>
+      <p class="gtee-h">100 exclusive appointments in 100 days, or you get paid three ways.</p>
+      <ol>
+        <li><b>A 100% refund</b> of your management fee.</li>
+        <li><b>A $2,000 check</b> from us.</li>
+        <li><b>We keep working for free</b> until we hit 100.</li>
+      </ol>
+      <small>Offered to good-fit partners only, which is why we talk first. Full terms are in our
+        <a href="/terms/">Terms</a>.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ════ HOW TO SHOW UP PREPARED ════ -->
+<section class="sec sec-paper">
+  <div class="wrap">
+    <div class="rv sec-head">
+      <div class="ey-row"><span class="ey-dot"></span><span class="ey">Before We Meet</span></div>
+      <h2 class="h2">How to Show Up <span>Prepared</span></h2>
+      <p class="lede">The more of this you have ready, the faster we can move and the more
+        specific your plan will be.</p>
+    </div>
+    <div class="rv d1 prep-card">
+      <ul class="prep-list">
+        <li><span class="prep-ic"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 3L9 3" stroke="#00B67A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" style="color:#C7963F;text-decoration:underline;text-underline-offset:3px;">Add the call to your calendar</a> using the link above, or accept the invite in your email.</span></li>
+        <li><span class="prep-ic"><svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 3L9 3" stroke="#00B67A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <span>Have these five numbers ready so we can be specific instead of general:</span>
+            <ul class="num-list">
+              <li>Roughly how many jobs you close in a month</li>
+              <li>Your average job value, and your best guess at margin</li>
+              <li>How many estimates or appointments you run to close one</li>
+              <li>What you spend on marketing now, and where it goes</li>
+              <li>How many crews you can keep busy if the phone rings harder</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROOF ════ -->
+<section class="sec sec-white">
+  <div class="wrap-wide">
+    <div class="rv sec-head">
+      <div class="ey-row"><span class="ey-dot"></span><span class="ey">Proof</span></div>
+      <h2 class="h2">You&rsquo;re in <span>good company</span>.</h2>
+      <p class="lede">Real contractors, real numbers, in their own words. Every one of them sat
+        exactly where you are right now.</p>
+    </div>
+    <div class="rv d1 stats">
+      <div class="stat"><b>35+</b><span>active builders</span></div>
+      <div class="stat"><b>20,000+</b><span>exclusive appointments booked</span></div>
+      <div class="stat"><b>4,000+</b><span>jobs signed</span></div>
+      <div class="stat"><b>16</b><span>states</span></div>
+    </div>
+    <div class="rv d2 stories" id="stories">
+      <button type="button" class="story" data-vid="TvFv_EIM-MI"
+              aria-label="Play Billy S. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/TvFv_EIM-MI/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">$1,657 spent &rarr; $300K in 17 days</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Billy S.</span>
+          <span class="story-chan">Deck &amp; patio builder &middot; Greenville, SC</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="4TP1sTRASoA"
+              aria-label="Play Brian W. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/4TP1sTRASoA/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">60 estimates &middot; 25 closed &middot; 6 weeks</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Brian W.</span>
+          <span class="story-chan">Fence &amp; deck company &middot; Bend, OR</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="ZT8C3xoQSLc"
+              aria-label="Play Mike B. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/ZT8C3xoQSLc/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">3 appts a week &rarr; 11 a day</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Mike B.</span>
+          <span class="story-chan">General contractor &middot; South Shore, MA</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="-q18xO92akA"
+              aria-label="Play Jason F. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/-q18xO92akA/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">$500K month on $100/day ads</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Jason F.</span>
+          <span class="story-chan">Deck builder &middot; Northern Virginia</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="YJQxX5ZQ3aI"
+              aria-label="Play Justin W. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/YJQxX5ZQ3aI/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">CPL $400 &rarr; $30 in 14 days</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Justin W.</span>
+          <span class="story-chan">Deck &amp; patio builder &middot; San Antonio, TX</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="5kHvRM_2wYE"
+              aria-label="Play Chris W. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/5kHvRM_2wYE/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">$320K in deck jobs in 60 days</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Chris W.</span>
+          <span class="story-chan">Deck builder &middot; Gulf Coast, AL</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="03CDvt0xR5Y"
+              aria-label="Play Derek L. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/03CDvt0xR5Y/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">$46K in 30 days on $1,295 of ads</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Derek L.</span>
+          <span class="story-chan">Deck builder &middot; Nashville, TN</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="u5CAjOW8pGs"
+              aria-label="Play Josiah W. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/u5CAjOW8pGs/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">Told not to run ads &rarr; $200K job</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Josiah W.</span>
+          <span class="story-chan">Deck builder &middot; Flathead Valley, MT</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="ERQ84Dgz-Ow"
+              aria-label="Play Chip P. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/ERQ84Dgz-Ow/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">$200K+ in new jobs in 21 days</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Chip P.</span>
+          <span class="story-chan">Deck builder &middot; Loomis, CA</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="woPfBuocx-M" data-noembed="1"
+              aria-label="Watch Billy G. story on YouTube">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/woPfBuocx-M/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">$50K in decks off his first 7 leads</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Billy G.</span>
+          <span class="story-chan">Deck &amp; dock builder &middot; Corpus Christi, TX</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="euiJJtQbfUw" data-noembed="1"
+              aria-label="Watch Zach M. story on YouTube">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/euiJJtQbfUw/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">14 appointments in 4 days</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Zach M.</span>
+          <span class="story-chan">Deck builder &middot; Carmel, IN</span>
+        </span>
+      </button>
+      <button type="button" class="story" data-vid="n3db_Ww_U9E"
+              aria-label="Play Josh T. story">
+        <span class="story-thumb">
+          <img loading="lazy" src="https://i.ytimg.com/vi/n3db_Ww_U9E/hqdefault.jpg" alt="">
+          <span class="story-play"><i></i></span>
+          <span class="story-cap">10 appointments in his first 7 days</span>
+        </span>
+        <span class="story-meta">
+          <span class="story-name">Josh T.</span>
+          <span class="story-chan">Deck builder &middot; Minnesota</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="ft-row">
+    <b>More<i>JobCalls</i></b>
+    <p>&copy; 2026 MoreJobCalls.com LLC &middot; Exclusive appointments, never shared.</p>
+  </div>
+  <small>Results shown are specific to these builders and are not typical. Your results depend on
+  your market, your pricing, your crew capacity and how fast you follow up. Nothing here is a
+  guarantee of future performance.</small>
+</footer>
+<!-- Add-to-calendar: fetches the appointment time from the mjc-appointment-time worker.
+     Renders only when a booking ref exists (GHL bookings). Calendly bookings rely on
+     Calendly's own calendar invite (Step 1 copy covers both). -->
+<script>
+(function(){
+  var WORKER='https://mjc-appointment-time.spencer-80c.workers.dev';
+  var qs=new URLSearchParams(location.search);
+  if(qs.get('preview')==='cal'){
+    var demo=new Date(Date.now()+24*60*60*1000); demo.setUTCHours(22,0,0,0);
+    render({startUTC:demo.toISOString(), endUTC:new Date(demo.getTime()+45*60000).toISOString()});
+    return;
+  }
+  var ref;
+  if(qs.get('c')){ ref={contactId:qs.get('c'), calendarId:qs.get('cal')||'', t:Date.now()}; }
+  else { try{ ref=JSON.parse(localStorage.getItem('mjc_booked_ref')||'null'); }catch(e){} }
+  if(!ref || (!ref.contactId && !ref.email) || (Date.now()-(ref.t||0) > 14*24*60*60*1000)) return;
+  var tries=0;
+  function attempt(){
+    tries++;
+    fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contactId:ref.contactId||'',email:ref.email||'',calendarId:ref.calendarId})})
+      .then(function(r){return r.json();})
+      .then(function(d){ if(d&&d.contact&&window.mjcPrefill){ window.mjcPrefill(d.contact); }
+                         if(d&&d.found&&d.startUTC){ render(d); } else if(tries<9){ setTimeout(attempt,1500); } })
+      .catch(function(){ if(tries<9) setTimeout(attempt,1500); });
+  }
+  function render(d){
+    var start=new Date(d.startUTC), end=d.endUTC?new Date(d.endUTC):new Date(start.getTime()+45*60000);
+    var title='More Job Calls Strategy Session';
+    var loc=d.location||'Google Meet link is in your confirmation email & text';
+    var details='Your MoreJobCalls.com strategy session with Spencer. The exact Google Meet link is in your confirmation email and text.';
+    function z(n){return(n<10?'0':'')+n;}
+    function u(dt){return dt.getUTCFullYear()+z(dt.getUTCMonth()+1)+z(dt.getUTCDate())+'T'+z(dt.getUTCHours())+z(dt.getUTCMinutes())+z(dt.getUTCSeconds())+'Z';}
+    var g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+u(start)+'/'+u(end)+'&details='+encodeURIComponent(details)+'&location='+encodeURIComponent(loc);
+    document.getElementById('add-cal-google').href=g;
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoreJobCalls//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+u(start)+'-mjc@morejobcalls.com','DTSTAMP:'+u(new Date()),'DTSTART:'+u(start),'DTEND:'+u(end),'SUMMARY:'+title,'DESCRIPTION:'+details.replace(/,/g,'\\,'),'LOCATION:'+String(loc).replace(/,/g,'\\,'),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Strategy session in 30 minutes','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    document.getElementById('add-cal-ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+    try{ document.getElementById('add-cal-when').textContent=start.toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}); }catch(e){}
+    document.getElementById('add-cal').style.display='block';
+  }
+  attempt();
+})();
+</script>
+
+<!-- Scroll reveal -->
+<script>
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: .07, rootMargin: '0px 0px 100px 0px' });
+  document.querySelectorAll('.rv').forEach(function (el) { obs.observe(el); });
+</script>
+
+<!-- Step 1 pre-fill. Primary source is sessionStorage (dl_qualify_data), which
+     only exists when the survey ran on THIS origin. Homepage bookings cross from
+     morejobcalls.com to apply.morejobcalls.com, so that storage is gone and the
+     lead was shown raw [your name]/[company]/[your zip] (Chung, 2026-09-18).
+     The appointment-time worker now returns the contact and calls mjcPrefill
+     again with it, so every booking path personalises. -->
+<script>
+(function () {
+  var state = { first: '', biz: '', zip: '' };
+
+  function apply(src) {
+    if (src) {
+      var name = (src.firstName || src.name || '').toString().trim();
+      if (name && !state.first) state.first = name.split(/\s+/)[0] || '';
+      var biz = (src.company || src.business_name || '').toString().trim();
+      if (biz && !state.biz) state.biz = biz;
+      var zip = (src.zip || '').toString().trim();
+      if (zip && !state.zip) state.zip = zip;
+    }
+
+    var h2 = document.getElementById('territory-h2');
+    if (h2 && state.zip) {
+      h2.innerHTML = 'Is ' + state.zip + ' where you want <span>more jobs?</span>';
+    }
+
+    var sms = document.getElementById('confirm-sms');
+    if (!sms) return;
+    var who = state.first ? (' This is ' + state.first + (state.biz ? ' from ' + state.biz : '') + '.') : '';
+    var body = 'YES, confirming my call.' + who;
+    sms.href = 'sms:+15012632597?&body=' + encodeURIComponent(body);
+    var pv = document.getElementById('sms-preview-text');
+    if (pv) pv.textContent = body;
+  }
+  window.mjcPrefill = apply;
+
+  var data = {};
+  try { data = JSON.parse(sessionStorage.getItem('dl_qualify_data') || '{}'); } catch (_) {}
+  apply(data);
+})();
+</script>
+
+<script>
+// Journey Ledger: booking landed here (2026-09-14). Once per contact per tab.
+window.addEventListener('load', function () {
+  try {
+    var q = new URLSearchParams(location.search), c = q.get('c') || '';
+    var k = 'mjc_booked_' + (c || location.pathname);
+    if (window.mjcJourney && !sessionStorage.getItem(k)) {
+      sessionStorage.setItem(k, '1');
+      mjcJourney.track('booked', { label: location.pathname.replace(/\//g, '') || 'booked', value: c ? 'contact:' + c : '', meta: { calendar: q.get('cal') || '' } });
+    }
+  } catch (e) {}
+});
+</script>
+
+<!-- Booked hero: reads the booking the picker just made, and runs self-serve
+     reschedule / cancel against mjc-self-book. Both calls carry appointmentId AND
+     contactId; the worker refuses the pair if the contact does not own the booking. -->
+<script>
+(function(){
+  var W='https://mjc-self-book.spencer-80c.workers.dev';
+  var CAL_ICP='6Ck4IfG5SatgIkAZJ7yo';
+  var qs=new URLSearchParams(location.search);
+  var ref={};
+  try{ ref=JSON.parse(localStorage.getItem('mjc_booked_ref')||'{}')||{}; }catch(e){}
+  // URL wins (it survives Safari private mode, where the localStorage write fails).
+  var appt=qs.get('a')||ref.appointmentId||'';
+  var cid=qs.get('c')||ref.contactId||'';
+  var cal=qs.get('cal')||ref.calendarId||'';
+  var startISO=qs.get('t')||ref.startTime||'';
+  var tz=qs.get('tz')||ref.timezone||'';
+  try{ if(!tz) tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Chicago'; }catch(e){ tz='America/Chicago'; }
+  var seg=(cal===CAL_ICP||!cal)?'yes':'no';
+  var el=function(id){ return document.getElementById(id); };
+
+  function fmt(iso){
+    try{
+      return new Date(iso).toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',
+        hour:'numeric',minute:'2-digit',timeZone:tz,timeZoneName:'short'});
+    }catch(e){ return ''; }
+  }
+  function paintWhen(iso){
+    var s=fmt(iso);
+    if(!s) return;
+    el('bk-when').textContent=s;
+    el('bk-sub').textContent='We\u2019re holding '+s+' for you. Text us YES to confirm it.';
+  }
+  function note(msg,kind){
+    var n=el('bk-note'); n.textContent=msg||'';
+    n.className='bk-note'+(msg?(' '+kind):'');
+  }
+
+  // Name + email: from the booking ref only (neither ever rides in the URL). Only trust the
+  // ref when it describes THIS booking -- otherwise a second booking, or a shared link, would
+  // greet the wrong person with someone else's email on screen.
+  var refMatches = ref && ref.contactId && (!qs.get('c') || qs.get('c')===ref.contactId)
+                   && (!qs.get('a') || !ref.appointmentId || qs.get('a')===ref.appointmentId);
+  if(!refMatches) ref={};
+  var first=String(ref.name||'').trim().split(/\s+/)[0]||'';
+  if(first) el('bk-h1').textContent=first+', Your Call Is Not Confirmed Yet.';
+  if(ref.email){
+    el('bk-invite').innerHTML='\u2713 A calendar invite is on its way to <b></b> \u2014 check your calendar.';
+    el('bk-invite').querySelector('b').textContent=ref.email;
+  }
+  if(startISO) paintWhen(startISO);
+
+  // Without a verifiable booking there is nothing to reschedule or cancel.
+  if(!appt||!cid){ el('bk-resched-btn').style.display='none';
+                   el('bk-cancel-btn').style.display='none';
+                   var ch=document.querySelector('.bk-change'); if(ch) ch.style.display='none'; }
+
+  // ── reschedule ────────────────────────────────────────────────────────────────────
+  var days={}, day=null, busy=false;
+  function dayLabel(ymd){
+    var d=new Date(ymd+'T12:00:00Z');
+    return {dow:d.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}),
+            day:d.toLocaleDateString('en-US',{day:'numeric',timeZone:'UTC'}),
+            mon:d.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})};
+  }
+  function time(iso){
+    return new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz});
+  }
+  function renderDays(){
+    var row=el('bk-days'); row.innerHTML='';
+    Object.keys(days).sort().forEach(function(ymd){
+      var l=dayLabel(ymd), b=document.createElement('button');
+      b.type='button'; b.className='bk-day';
+      b.setAttribute('aria-selected',String(ymd===day));
+      b.innerHTML='<b></b><span></span><i></i>';
+      b.childNodes[0].textContent=l.dow; b.childNodes[1].textContent=l.day;
+      b.childNodes[2].textContent=l.mon;
+      b.onclick=function(){ if(busy) return; day=ymd; renderDays(); renderSlots(); };
+      row.appendChild(b);
+    });
+  }
+  function renderSlots(){
+    var grid=el('bk-slots'); grid.className='bk-slots'; grid.innerHTML='';
+    (days[day]||[]).forEach(function(iso){
+      var t=time(iso), b=document.createElement('button');
+      b.type='button'; b.className='bk-slot'; b.setAttribute('aria-label','Move call to '+t);
+      b.innerHTML='<span class="bk-t"></span><span class="bk-c"></span>';
+      b.childNodes[0].textContent=t; b.childNodes[1].textContent='Move to '+t;
+      b.onclick=function(){ move(iso,b); };
+      grid.appendChild(b);
+    });
+  }
+  function loadSlots(){
+    note('Loading open times\u2026','ok');
+    fetch(W+'/slots?icp='+seg+'&tz='+encodeURIComponent(tz))
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){
+        days={}; var src=(d&&d.days)||{};
+        Object.keys(src).forEach(function(k){ var s=(src[k]||{}).slots||[]; if(s.length) days[k]=s; });
+        var keys=Object.keys(days).sort();
+        if(!keys.length){ note('No open times right now \u2014 text us at (501) 263-2597 and we\u2019ll move it.','err'); return; }
+        day=keys[0]; note('',''); renderDays(); renderSlots();
+      })
+      .catch(function(){ note('Couldn\u2019t load times. Text (501) 263-2597 and we\u2019ll move it.','err'); });
+  }
+  function move(iso,btn){
+    if(busy) return; busy=true;
+    el('bk-slots').classList.add('busy');
+    btn.classList.add('busy'); btn.childNodes[0].textContent='Moving\u2026';
+    fetch(W+'/reschedule',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({appointmentId:appt,contactId:cid,startTime:iso,timezone:tz})})
+      .then(function(r){ return r.json().then(function(b){ return {s:r.status,b:b}; }); })
+      .then(function(res){
+        busy=false; el('bk-slots').classList.remove('busy');
+        if(res.s===200&&res.b&&res.b.ok){
+          startISO=iso; paintWhen(iso);
+          el('bk-resched').classList.remove('open');
+          note('Moved. Your call is now '+fmt(iso)+'.','ok');
+          try{ ref.startTime=iso; ref.timezone=tz;
+               localStorage.setItem('mjc_booked_ref',JSON.stringify(ref)); }catch(e){}
+          return;
+        }
+        if(res.s===409){ note('That time was just taken \u2014 pick another.','err'); loadSlots(); }
+        else note('Couldn\u2019t move it. Text (501) 263-2597 and we\u2019ll sort it.','err');
+      })
+      .catch(function(){
+        busy=false; el('bk-slots').classList.remove('busy');
+        note('Couldn\u2019t move it. Text (501) 263-2597 and we\u2019ll sort it.','err');
+      });
+  }
+  var rb=el('bk-resched-btn');
+  if(rb) rb.addEventListener('click',function(){
+    var box=el('bk-resched');
+    if(box.classList.contains('open')){ box.classList.remove('open'); note('',''); return; }
+    box.classList.add('open'); loadSlots();
+  });
+
+  // ── cancel ────────────────────────────────────────────────────────────────────────
+  var armed=false, cb=el('bk-cancel-btn');
+  if(cb) cb.addEventListener('click',function(){
+    if(busy) return;
+    if(!armed){ armed=true; cb.textContent='Tap again to confirm';
+                note('This cancels your call. Tap Cancel once more to confirm.','err');
+                setTimeout(function(){ if(armed){ armed=false; cb.textContent='Cancel'; note('',''); } },6000);
+                return; }
+    armed=false; busy=true; cb.textContent='Cancelling\u2026';
+    fetch(W+'/cancel',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({appointmentId:appt,contactId:cid})})
+      .then(function(r){ return r.json().then(function(b){ return {s:r.status,b:b}; }); })
+      .then(function(res){
+        busy=false; cb.textContent='Cancel';
+        if(res.s===200&&res.b&&res.b.ok){
+          el('bk-h1').textContent='Your call is cancelled.';
+          el('bk-sub').textContent='No hard feelings. If the timing changes, you can grab a new slot any time.';
+          el('bk-when').textContent='Cancelled';
+          el('bk-invite').style.display='none';
+          document.querySelector('.bk-change').innerHTML=
+            '<a class="bk-link" href="/25/">Book a new time &rarr;</a>';
+          el('bk-resched').classList.remove('open');
+          note('',''); try{ localStorage.removeItem('mjc_booked_ref'); }catch(e){}
+          return;
+        }
+        note('Couldn\u2019t cancel it. Text (501) 263-2597 and we\u2019ll take care of it.','err');
+      })
+      .catch(function(){ busy=false; cb.textContent='Cancel';
+        note('Couldn\u2019t cancel it. Text (501) 263-2597 and we\u2019ll take care of it.','err'); });
+  });
+})();
+</script>
+
+<!-- MJC-CONFIRM-JS:BEGIN -->
+<noscript><style>.rv{opacity:1 !important;transform:none !important;}</style></noscript>
+<!-- Confirmation page (2026-10-09): manual add-to-calendar toggle + click-to-play proof videos. -->
+<script>
+(function(){
+  var tog=document.getElementById('cal-manual-tog'), row=document.getElementById('cal-btns');
+  if(tog&&row) tog.addEventListener('click',function(){
+    var open=row.classList.toggle('open');
+    tog.setAttribute('aria-expanded',String(open));
+  });
+  // Swap the poster for the real embed only on click - five autoplaying iframes would
+  // cost more than the whole rest of the page.
+  // Pre-call video: swap the poster for the autoplaying embed on tap (2026-10-13 perf).
+  document.querySelectorAll('.vid-poster').forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-vid')+'?autoplay=1&rel=0&modestbranding=1';
+      f.title=b.getAttribute('data-title')||'Video';
+      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin'); f.setAttribute('allowfullscreen','');
+      b.parentNode.replaceChild(f,b);
+    });
+  });
+  var grid=document.getElementById('stories');
+  if(grid) grid.addEventListener('click',function(ev){
+    var b=ev.target.closest('.story'); if(!b) return;
+    var vid=b.getAttribute('data-vid'); if(!vid) return;
+    // Owner disabled off-site playback on this one - embedding shows "Video unavailable".
+    if(b.getAttribute('data-noembed')){
+      window.open('https://www.youtube.com/watch?v='+vid,'_blank','noopener'); return;
+    }
+    var box=b.querySelector('.story-thumb'); if(!box) return;
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0&modestbranding=1';
+    f.title=(b.querySelector('.story-name')||{}).textContent||'Client story';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen','');
+    f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;';
+    box.innerHTML=''; box.appendChild(f);
+  });
+  // Failsafe: .rv starts at opacity 0, so if the IntersectionObserver never runs (script
+  // error, blocked bundle, odd browser) the whole confirmation is invisible. Reveal
+  // unconditionally after 1.2s - the observer has normally fired long before.
+  setTimeout(function(){
+    document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); });
+  }, 1200);
+})();
+</script>
+<!-- MJC-CONFIRM-JS:END -->
+</body>
+</html>
